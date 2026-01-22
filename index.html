@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SP SLEEPING E-SPORT | Official Site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Kanit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS SETUP --- */
+        :root {
+            --primary: #ff0000;      /* สีแดงหลัก */
+            --dark-bg: #0a0a0a;      /* ดำสนิท */
+            --card-bg: #151515;      /* เทาเข้ม */
+            --text: #ffffff;
+            --neon-glow: 0 0 10px rgba(255, 0, 0, 0.7), 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--primary);
+            backdrop-filter: blur(5px);
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav a { 
+            text-decoration: none; color: white; font-weight: 500; transition: 0.3s; 
+            text-transform: uppercase;
+        }
+        nav a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(10,10,10,1) 100%), 
+                        url('https://wallpapers.com/images/hd/free-fire-cool-character-s-m16a6p7h7k3j2q1l.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* ปรับแต่งโลโก้ */
+        .clan-logo-img {
+            width: 250px;
+            max-width: 80%;
+            filter: drop-shadow(0 0 20px var(--primary)); /* แสงรอบโลโก้ */
+            animation: fadeIn 1.5s ease-out;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin: 10px 0;
+            line-height: 1.1;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .hero span { color: var(--primary); }
+
+        .discord-btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulse 2s infinite; /* ปุ่มกระพริบ */
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .discord-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* --- STATS DASHBOARD (ใหม่) --- */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: -50px auto 50px; /* ดึงขึ้นไปทับ Hero นิดหน่อย */
+            position: relative;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            padding: 20px 40px;
+            border: 1px solid #333;
+            border-top: 3px solid var(--primary);
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: var(--primary); font-family: 'Orbitron', sans-serif; }
+        .stat-label { color: #aaa; font-size: 0.9rem; }
+
+        /* --- CONTENT SECTIONS --- */
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 3px; background: var(--primary); margin: 10px auto;
+        }
+
+        /* Rules */
+        .rules-box {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-left: 5px solid var(--primary);
+            border-radius: 5px;
+        }
+        .rules-list li { margin-bottom: 15px; font-size: 1.1rem; list-style: none; }
+        .rules-list i { color: var(--primary); margin-right: 10px; }
+
+        /* Gallery Grid (ใหม่) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            height: 200px;
+            background: #333;
+            border: 1px solid #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+        .gallery-item:hover { border-color: var(--primary); color: var(--primary); }
+        /* ใส่รูปจริงใน gallery ให้เปลี่ยน background-image */
+
+        /* Members */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .member-card {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+        .member-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .role-badge { 
+            background: var(--primary); color: white; padding: 2px 10px; 
+            font-size: 0.8rem; border-radius: 20px; display: inline-block; margin-bottom: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: black;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 50px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+            .stats-container { gap: 10px; margin-top: 20px; }
+            .stat-box { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">SP SLEEPING</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#rules">Rules</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#team">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <img src="logo.png" alt="SP SLEEPING LOGO" class="clan-logo-img">
+        
+        <h1>SP SLEEPING <br> <span>E-SPORT</span></h1>
+        <p style="color: #ccc; letter-spacing: 1px; margin-bottom: 20px;">PROFESSIONAL FREE FIRE TEAM</p>
+        
+        <a href="https://discord.gg/ymaBUbj7" class="discord-btn" target="_blank">
+            <i class="fab fa-discord"></i> สมัครเข้าแคลน
+        </a>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-box">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">MEMBERS</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">10</div>
+            <div class="stat-label">TOURNAMENTS</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">2024</div>
+            <div class="stat-label">ESTABLISHED</div>
+        </div>
+    </div>
+
+    <section class="section" id="rules">
+        <h2 class="section-title">CLAN RULES</h2>
+        <div class="rules-box">
+            <ul class="rules-list">
+                <li><i class="fas fa-crosshairs"></i> ต้องเปลี่ยนชื่อแคลนตามรูปแบบ SP・Name</li>
+                <li><i class="fas fa-headset"></i> มีไมค์สื่อสาร Discord ตลอดการซ้อม</li>
+                <li><i class="fas fa-calendar-check"></i> ออนไลน์สม่ำเสมอ ห้ามหายเกิน 3 วัน</li>
+                <li><i class="fas fa-shield-alt"></i> ห้ามใช้โปรแกรมช่วยเล่นเด็ดขาด (แบนทันที)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <h2 class="section-title">ACTIVITY</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">ภาพกิจกรรม 1</div>
+            <div class="gallery-item">ภาพผลการแข่ง</div>
+            <div class="gallery-item">ภาพมีตติ้ง</div>
+        </div>
+    </section>
+
+    <section class="section" id="team">
+        <h2 class="section-title">OUR TEAM</h2>
+        <div class="member-grid">
+            <div class="member-card">
+                <span class="role-badge">LEADER</span>
+                <h3>SP・JOKER</h3>
+                <p style="color:#777;">Main IGL</p>
+            </div>
+            <div class="member-card">
+                <span class="role-badge" style="background: #444;">MANAGER</span>
+                <h3>SP・MANAGER</h3>
+                <p style="color:#777;">Support</p>
+            </div>
+            <div class="member-card">
+                <span class="role-badge" style="background: #444;">PLAYER</span>
+                <h3>SP・KING</h3>
+                <p style="color:#777;">Rusher</p>
+            </div>
+             <div class="member-card">
+                <span class="role-badge" style="background: #444;">PLAYER</span>
+                <h3>SP・NIGHT</h3>
+                <p style="color:#777;">Sniper</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>SP SLEEPING E-SPORT</h3>
+        <p>Contact for Scrim / Sponsorship</p>
+        <div style="margin-top: 20px; font-size: 1.5rem;">
+            <i class="fab fa-facebook" style="margin: 0 10px; cursor: pointer;"></i>
+            <i class="fab fa-tiktok" style="margin: 0 10px; cursor: pointer;"></i>
+            <i class="fab fa-youtube" style="margin: 0 10px; cursor: pointer;"></i>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem; color: #555;">&copy; 2024 Designed for SP SLEEPING</p>
+    </footer>
+
+</body>
+</html>
